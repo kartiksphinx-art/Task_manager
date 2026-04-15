@@ -25,17 +25,18 @@ function App() {
       id: 4,
       title: "Task 4",
       description: "Description 4",
-    },
-    {
-      id: 5,
-      title: "Task 5",
-      description: "Description 5",
     }
   ]);
 
   const editTask = (id) => {
     setShowEditModal(true);
     setSelectedTask(taskList.find((task) => task.id === id));
+  };
+
+  const deleteTask = (id) => {
+    let index = taskList.findIndex((task) => task.id === id);
+    taskList.splice(index, 1);
+    setTaskList([...taskList]);
   };
 
   const saveDescripton = () => {
@@ -81,6 +82,7 @@ function App() {
             <div key={index} className="d-flex gap-3 mt-2">
               <div>{`${task?.title} - ${task?.description}`}</div>
               <button onClick={() => editTask(task?.id)}>+</button>
+              <button onClick={() => deleteTask(task?.id)}>🗑</button>
             </div>
           );
         })}
